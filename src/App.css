@@ -294,3 +294,22 @@
     gap: 0.5rem;
   }
 }
+
+/* Cursor Glow Effect */
+.cursor-glow-effect {
+  position: fixed;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 123, 255, 0.15) 0%,
+    rgba(138, 43, 226, 0.1) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+  transition: left 0.2s ease-out, top 0.2s ease-out;
+}

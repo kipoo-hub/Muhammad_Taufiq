@@ -1,9 +1,32 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
+  const [mousePosition, setMousePosition] = useState({ x: -1000, y: -1000 });
+
+  useEffect(() => {
+    const updateMousePosition = (e) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    
+    window.addEventListener('mousemove', updateMousePosition);
+    
+    return () => {
+      window.removeEventListener('mousemove', updateMousePosition);
+    };
+  }, []);
+
   return (
     <>
+      {/* Background glow effect that follows cursor */}
+      <div 
+        className="cursor-glow-effect"
+        style={{
+          left: `${mousePosition.x}px`,
+          top: `${mousePosition.y}px`
+        }}
+      ></div>
+      
       <div className="container">
         {/* Navigation */}
         <nav className="navbar animate-fade-in">
@@ -188,7 +211,7 @@ function App() {
                   <div className="org-role">Anggota Inti & Pengurus</div>
                   <div className="org-name">KM PCR-ROHIL</div>
                 </div>
-                <div className="org-period">2023 - Sekarang</div>
+                <div className="org-period">2024 - Sekarang</div>
               </div>
               <div className="org-desc">
                 <p>Aktif dalam organisasi mahasiswa KM PCR-ROHIL dengan fokus pada pengembangan komunitas dan manajemen acara.</p>
@@ -206,7 +229,7 @@ function App() {
                   <div className="org-role">Pengurus Divisi Ta'lim</div>
                   <div className="org-name">Organisasi Santri Dar El Hikmah</div>
                 </div>
-                <div className="org-period">Masa Bakti</div>
+                <div className="org-period">Masa Bakti 2022 - 2023</div>
               </div>
               <div className="org-desc">
                 <p>Bertanggung jawab dalam pengelolaan dan pelaksanaan kegiatan keagamaan serta kajian santri di lingkungan pondok pesantren.</p>
@@ -223,7 +246,7 @@ function App() {
                   <div className="org-role">Ketua 3</div>
                   <div className="org-name">Ikatan Pengurus Muhadharah - Ponpes Dar El Hikmah</div>
                 </div>
-                <div className="org-period">Masa Bakti</div>
+                <div className="org-period">Masa Bakti 2021 - 2022</div>
               </div>
               <div className="org-desc">
                 <p>Mengemban amanah sebagai Ketua 3 dalam ikatan pengurus kegiatan latihan berpidato (Muhadharah).</p>
